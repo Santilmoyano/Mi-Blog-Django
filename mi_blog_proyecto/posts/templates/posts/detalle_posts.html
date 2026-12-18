@@ -1,0 +1,15 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Detalle de publicación | Mi Blog{% endblock %}
+
+{% block content %}
+
+    <h2>Detalle de publicación</h2>
+
+    <p>Acá se mostrará el contenido completo de cada publicación.</p>
+
+    <a href="{% url 'lista_posts' %}" class="btn">
+        Volver a publicaciones
+    </a>
+
+{% endblock %}
