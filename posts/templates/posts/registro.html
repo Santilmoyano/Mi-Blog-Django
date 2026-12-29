@@ -1,0 +1,24 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Crear cuenta{% endblock %}
+
+{% block content %}
+
+<h2>Crear una cuenta</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn">
+        Registrarme
+    </button>
+</form>
+
+<p>
+    ¿Ya tenés una cuenta?
+    <a href="{% url 'login' %}">Iniciá sesión</a>
+</p>
+
+{% endblock %}

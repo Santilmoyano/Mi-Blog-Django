@@ -1,0 +1,29 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Eliminar publicación | Mi Blog{% endblock %}
+
+{% block content %}
+
+    <h2>Eliminar publicación</h2>
+
+    <p>
+        ¿Estás seguro de que querés eliminar esta publicación?
+    </p>
+
+    <h3>{{ post.titulo }}</h3>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn">
+            Confirmar eliminación
+        </button>
+
+    </form>
+
+    <a href="{% url 'detalle_posts' post.id %}">
+        Cancelar
+    </a>
+
+{% endblock %}

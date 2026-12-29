@@ -1,0 +1,54 @@
+ 
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ post.titulo }} | Mi Blog{% endblock %}
+
+{% block content %}
+
+    <article>
+
+        <h2>{{ post.titulo }}</h2>
+
+        {% if post.imagen %}
+
+    <img
+        src="{{ post.imagen.url }}"
+        alt="{{ post.titulo }}"
+        class="imagen-detalle"
+    >
+
+{% endif %}
+
+        <p>
+            Publicado por: {{ post.autor.username }}
+        </p>
+
+        <p>
+            Fecha: {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+        </p>
+
+        <hr>
+
+        <div>
+            {{ post.contenido|linebreaks }}
+        </div>
+
+        <a href="{% url 'lista_posts' %}" class="btn">
+            Volver a publicaciones
+        </a>
+
+    </article>
+
+    {% if user.is_authenticated and post.autor == user %}
+
+    <a href="{% url 'editar_post' post.id %}" class="btn">
+        Editar publicación
+    </a>
+
+    <a href="{% url 'eliminar_post' post.id %}" class="btn">
+        Eliminar publicación
+    </a>
+
+{% endif %}
+
+{% endblock %}

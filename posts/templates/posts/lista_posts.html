@@ -1,0 +1,53 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Publicaciones | Mi Blog{% endblock %}
+
+{% block content %}
+
+    <h2>Últimas publicaciones</h2>
+
+    {% if posts %}
+
+        {% for post in posts %}
+
+            <article class="post">
+
+                <h3>{{ post.titulo }}</h3>
+
+                {% if post.imagen %}
+    <img
+        src="{{ post.imagen.url }}"
+        alt="{{ post.titulo }}"
+        width="300"
+    >
+{% endif %}
+
+                <p>
+                    Autor: {{ post.autor.username }}
+                </p>
+
+                <p>
+                    Fecha: {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+                </p>
+
+                <p>
+                    {{ post.contenido|truncatewords:30 }}
+                </p>
+
+                <a href="{% url 'detalle_posts' post.id %}" class="btn">
+                    Leer más
+                </a>
+
+            </article>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Todavía no hay publicaciones disponibles.</p>
+
+    {% endif %}
+
+{% endblock %}
