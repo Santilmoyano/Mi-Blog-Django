@@ -119,6 +119,6 @@ Las imágenes cargadas por los usuarios tampoco están incluidas en el repositor
 
 ## Autor
 
-**Santiago Moyano**
+**Santiago Lindor Moyano**
 
 
